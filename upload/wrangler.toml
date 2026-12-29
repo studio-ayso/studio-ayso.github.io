@@ -1,0 +1,19 @@
+name = "studio-ayso-upload"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "studio-ayso-media"
+
+[vars]
+ALLOWED_EMAILS = "aisoak66@gmail.com"
+MEDIA_BASE = "https://media.victoriacross.ir"
+SITE_BASE = "https://studio-ayso.github.io/studio-ayso"
+GITHUB_REPO = "studio-ayso/studio-ayso"
+
+# Secret (set in the Cloudflare dashboard, never commit it):
+#   GITHUB_TOKEN = fine-grained PAT, this repo only, Contents: read/write
+# The Worker runs on upload.victoriacross.ir behind Cloudflare Access
+# (policy: Ayso's email only). Media is served from media.victoriacross.ir.

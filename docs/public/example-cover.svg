@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2118"/>
+      <stop offset="0.55" stop-color="#966600"/>
+      <stop offset="1" stop-color="#e8c877"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <circle cx="600" cy="360" r="130" fill="none" stroke="#fff8ea" stroke-width="10" opacity="0.9"/>
+  <circle cx="600" cy="360" r="52" fill="#fff8ea" opacity="0.9"/>
+  <text x="600" y="600" text-anchor="middle" font-family="sans-serif" font-size="54" font-weight="700" fill="#fff8ea">Ayso</text>
+  <text x="600" y="660" text-anchor="middle" font-family="sans-serif" font-size="30" fill="#fff8ea" opacity="0.85">نمونه‌کار</text>
+</svg>

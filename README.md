@@ -1,16 +1,27 @@
-## Hi there 👋
+# سایت نمونه‌کار آی‌سو | Ayso
 
-<!--
-**studio-ayso/studio-ayso** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+سایت نمونه‌کار آی‌سو؛ عکاسی و تولید محتوای ویدیویی برای برندها و محصولات. با VitePress ساخته شده، فارسی و راست‌چین است و روی GitHub Pages منتشر می‌شود:
 
-Here are some ideas to get you started:
+**https://studio-ayso.github.io**
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## پروژه‌ها چطور اضافه می‌شوند؟
+
+راه اصلی، صفحه‌ی آپلود است: آی‌سو وارد صفحه‌ی آپلود می‌شود، عنوان و توضیح پروژه را می‌نویسد و ویدیو و عکس‌ها را همان‌جا آپلود می‌کند. فایل‌ها روی Cloudflare R2 می‌نشینند (`media.victoriacross.ir`) و صفحه‌ی پروژه خودکار ساخته و منتشر می‌شود؛ لازم نیست آی‌سو وارد گیت‌هاب یا کلودفلر شود.
+
+راه دستی هم هست: هر پروژه یک فایل مارک‌داون در `docs/projects/` است و مدیایش با آدرس کامل R2 در frontmatter همان فایل می‌آید. قالب دقیق فایل در `AGENTS.md` آمده است. فایل ویدیو و عکس پروژه هرگز داخل ریپو نمی‌آید.
+
+## کارهای رایج
+
+- **حذف پروژه‌ی نمونه:** فایل `docs/projects/example.md` و عکس `docs/public/example-cover.svg` را حذف کنید.
+- **متن معرفی و درباره:** در `docs/.vitepress/site.ts` است.
+- **لینک تماس:** TODO — مقدار `contactHref` در همان فایل `docs/.vitepress/site.ts` فعلاً `#` است؛ لینک واقعی (اینستاگرام یا تلگرام) را آنجا بگذارید تا دکمه‌ی «تماس و سفارش پروژه» کار کند.
+
+## اجرا و انتشار
+
+```bash
+npm install
+npm run dev     # پیش‌نمایش محلی
+npm run build   # بیلد نهایی
+```
+
+انتشار با GitHub Actions انجام می‌شود: هر پوش روی برنچ `main` سایت را خودکار بیلد و روی GitHub Pages منتشر می‌کند.
