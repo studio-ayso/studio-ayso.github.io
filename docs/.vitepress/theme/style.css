@@ -7,6 +7,27 @@
   --ayso-gold-soft: #f3e7cf;
   --ayso-border: #e7dbc4;
   --vp-font-family-base: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  color-scheme: light;
+}
+
+html.dark {
+  --ayso-bg: #121014;
+  --ayso-surface: #1b191f;
+  --ayso-ink: #f2efe9;
+  --ayso-muted: #a49a8c;
+  --ayso-gold: #d9a441;
+  --ayso-gold-soft: #33270f;
+  --ayso-border: #2e2a33;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id],
+#contact {
+  scroll-margin-top: 84px;
 }
 
 body {
@@ -49,7 +70,39 @@ body {
 
 .ayso-header nav {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 18px;
+}
+
+.theme-toggle {
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--ayso-border);
+  background: var(--ayso-surface);
+  color: var(--ayso-ink);
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .ayso-header {
+    padding: 12px 16px;
+  }
+  .ayso-brand {
+    font-size: 19px;
+  }
+  .ayso-brand span {
+    display: none;
+  }
+  .ayso-header nav {
+    gap: 12px;
+  }
+  .ayso-header nav a {
+    font-size: 13.5px;
+  }
 }
 
 .ayso-header nav a {

@@ -5,7 +5,7 @@ import Home from './Home.vue'
 import Project from './Project.vue'
 import { site } from '../site'
 
-const { frontmatter } = useData()
+const { frontmatter, isDark } = useData()
 const route = useRoute()
 
 const isHome = computed(() => frontmatter.value.layout === 'home')
@@ -21,8 +21,19 @@ const isProject = computed(() => /\/projects\/[^/]+$/.test(route.path.replace(/\
         {{ site.name }} <span>{{ site.nameEn }}</span>
       </a>
       <nav>
+        <a :href="withBase('/')">خانه</a>
         <a :href="withBase('/#works')">نمونه‌کارها</a>
-        <a :href="withBase('/#about')">درباره و تماس</a>
+        <a :href="withBase('/#about')">درباره‌ی من</a>
+        <a :href="withBase('/#contact')">تماس</a>
+        <button
+          class="theme-toggle"
+          type="button"
+          :aria-label="isDark ? 'روشن کردن تم' : 'تیره کردن تم'"
+          :title="isDark ? 'تم روشن' : 'تم تیره'"
+          @click="isDark = !isDark"
+        >
+          {{ isDark ? '☀' : '☾' }}
+        </button>
       </nav>
     </header>
 

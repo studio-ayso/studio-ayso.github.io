@@ -56,6 +56,6 @@ const coverSrc = (cover: string) =>
   <section id="about" class="about">
     <h2>درباره‌ی من</h2>
     <p>{{ site.about }}</p>
-    <a class="contact-btn" :href="site.contactHref">{{ site.contactLabel }}</a>
+    <a id="contact" class="contact-btn" :href="site.contactHref">{{ site.contactLabel }}</a>
   </section>
 </template>

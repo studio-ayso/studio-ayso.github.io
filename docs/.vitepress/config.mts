@@ -10,7 +10,9 @@ export default defineConfig({
   // اگر ریپو به studio-ayso.github.io تغییر نام داد، در ورک‌فلو BASE_PATH=/ بگذارید.
   base: process.env.BASE_PATH || '/studio-ayso/',
   cleanUrls: true,
-  appearance: false,
+  // تم دارک پیش‌فرض است؛ بازدیدکننده با دکمه‌ی بالای صفحه می‌تواند روشنش کند
+  // و انتخابش در مرورگر خودش ذخیره می‌شود.
+  appearance: 'dark',
   lastUpdated: false,
   head: [
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
