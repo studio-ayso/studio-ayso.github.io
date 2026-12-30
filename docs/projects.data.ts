@@ -16,6 +16,9 @@ export { data }
 export default createContentLoader('projects/*.md', {
   transform(raw): Project[] {
     return raw
+      // پروژه‌های «فقط با لینک» در گالری و هیرو نمایش داده نمی‌شوند؛
+      // صفحه‌شان فقط با آدرس مستقیم باز می‌شود.
+      .filter(({ frontmatter }) => !frontmatter.unlisted)
       .map(({ url, frontmatter }) => ({
         title: frontmatter.title ?? '',
         client: frontmatter.client ?? '',

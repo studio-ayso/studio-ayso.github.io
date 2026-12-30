@@ -98,6 +98,15 @@ async function handlePublish(request, env) {
     `poster: ${yamlString(data.poster || "")}`,
     "images:",
     ...images.map((u) => `  - ${yamlString(u)}`),
+    ...(data.unlisted
+      ? [
+          "unlisted: true",
+          "head:",
+          "  - - meta",
+          "    - name: robots",
+          "      content: noindex, nofollow",
+        ]
+      : []),
     "---",
     "",
   ].join("\n");
@@ -196,6 +205,11 @@ const PAGE = `<!doctype html>
     <option>تدوین</option>
     <option>سایر</option>
   </select>
+  <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+    <input id="unlisted" type="checkbox" style="width:auto">
+    فقط با لینک — در گالری سایت نمایش داده نشود
+  </label>
+  <div class="hint">برای وقتی که می‌خوای این نمونه‌کار رو فقط به یه نفر نشون بدی؛ لینکش رو بعد از آپلود می‌گیری و فقط همون شخص می‌بینتش.</div>
   <label>تاریخ</label>
   <input id="date" type="date">
   <label>توضیح کوتاه</label>
@@ -260,6 +274,7 @@ $("go").onclick = async () => {
   if (!title) { msg.textContent = "عنوان رو بنویس."; return; }
   let slug = $("slug").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
   if (!slug) slug = "project-" + new Date().toISOString().slice(0, 10) + "-" + Math.random().toString(36).slice(2, 6);
+  if ($("unlisted").checked) slug += "-" + Math.random().toString(36).slice(2, 8);
   const videoFile = $("video").files[0] || null;
   const coverFile = $("cover").files[0] || null;
   const imageFiles = [...$("images").files];
@@ -286,6 +301,7 @@ $("go").onclick = async () => {
         slug, title,
         client: $("client").value.trim(),
         category: $("category").value,
+        unlisted: $("unlisted").checked,
         date: $("date").value,
         description: $("description").value.trim(),
         video: urls.video || "",
